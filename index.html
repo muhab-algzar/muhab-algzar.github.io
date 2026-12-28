@@ -11,7 +11,7 @@
 <meta property="og:image" content="poster_before_after_v8.jpg">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
@@ -71,11 +71,6 @@
                         <span>شغّل المقارنة</span>
                     </button>
                 </div>
-                <button class="zoom" type="button" aria-label="كبّر الفيديو" aria-expanded="false"></button>
-                <button class="shrink" type="button" aria-label="صغّر الفيديو">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span>صغّر</span>
-                </button>
             </div>
         </article>
 
@@ -103,11 +98,6 @@
                         <span>شغّل المقارنة</span>
                     </button>
                 </div>
-                <button class="zoom" type="button" aria-label="كبّر الفيديو" aria-expanded="false"></button>
-                <button class="shrink" type="button" aria-label="صغّر الفيديو">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span>صغّر</span>
-                </button>
             </div>
         </article>
 
@@ -212,97 +202,6 @@
         var play = frame.querySelector('.play');
 
         var overlay = frame.querySelector('.overlay');
-        var zoom = frame.querySelector('.zoom');
-        var shrink = frame.querySelector('.shrink');
-        var piece = frame.closest('.piece');
-        var big = false;
-        var anim = null;
-
-        function targetWidth(baseW) {
-            if (window.innerWidth > 899) { return Math.round(baseW * 1.18); }
-            return Math.round(Math.min(window.innerWidth - 20, baseW * 1.2));
-        }
-
-        function sizeFrames(from, to, growing) {
-            var squash = growing ? Math.round(from * 0.955) : Math.round(from * 1.03);
-            var over = growing ? Math.round(to * 1.055) : Math.round(to * 0.985);
-            if (growing) {
-                return [
-                    { width: from + 'px', offset: 0 },
-                    { width: squash + 'px', offset: 0.14 },
-                    { width: over + 'px', offset: 0.58 },
-                    { width: Math.round(to * 0.995) + 'px', offset: 0.8 },
-                    { width: to + 'px', offset: 1 }
-                ];
-            }
-            return [
-                { width: from + 'px', offset: 0 },
-                { width: squash + 'px', offset: 0.22 },
-                { width: over + 'px', offset: 0.86 },
-                { width: to + 'px', offset: 1 }
-            ];
-        }
-
-        function setBig(on) {
-            if (on === big) { return; }
-            big = on;
-            if (zoom) { zoom.setAttribute('aria-expanded', on ? 'true' : 'false'); }
-
-            var from = Math.round(frame.getBoundingClientRect().width);
-            var to;
-
-            if (on) {
-                frame.setAttribute('data-base-w', String(from));
-                to = targetWidth(from);
-                if (piece) { piece.classList.add('is-big'); }
-                frame.classList.add('is-big');
-                frame.style.width = to + 'px';
-            } else {
-                to = Math.round(parseFloat(frame.getAttribute('data-base-w')) || from / 1.18);
-                frame.classList.remove('is-big');
-            }
-
-            if (anim) { anim.cancel(); anim = null; }
-
-            if (reduce) {
-                if (!on) {
-                    frame.style.removeProperty('width');
-                    if (piece) { piece.classList.remove('is-big'); }
-                }
-                return;
-            }
-
-            anim = frame.animate(sizeFrames(from, to, on), {
-                duration: on ? 720 : 600,
-                easing: 'cubic-bezier(0.3, 0.7, 0.25, 1)',
-                fill: 'both'
-            });
-
-            anim.onfinish = function () {
-                if (anim) { anim.cancel(); anim = null; }
-                if (!big) {
-                    frame.style.removeProperty('width');
-                    if (piece) { piece.classList.remove('is-big'); }
-                }
-            };
-        }
-
-        if (zoom) {
-            zoom.addEventListener('click', function () {
-                setBig(!big);
-            });
-        }
-
-        if (shrink) {
-            shrink.addEventListener('click', function (ev) {
-                ev.preventDefault();
-                ev.stopPropagation();
-                setBig(false);
-            });
-        }
-
-        frame.setBig = setBig;
-
         if (overlay && video) {
             overlay.addEventListener('pointerdown', function () {
                 if (video.paused) {
@@ -325,7 +224,6 @@
         if (hoverable && !reduce) {
             var raf = null, px = 0, py = 0;
             frame.addEventListener('pointermove', function (ev) {
-                if (frame.classList.contains('is-big')) { return; }
                 var r = frame.getBoundingClientRect();
                 px = (ev.clientX - r.left) / r.width - 0.5;
                 py = (ev.clientY - r.top) / r.height - 0.5;
@@ -390,13 +288,6 @@
 
         tl.addEventListener('pointerup', function () { dragging = false; });
         tl.addEventListener('pointercancel', function () { dragging = false; });
-    });
-
-    document.addEventListener('keydown', function (ev) {
-        if (ev.key !== 'Escape' && ev.key !== 'Esc') { return; }
-        document.querySelectorAll('.frame.is-big').forEach(function (f) {
-            if (f.setBig) { f.setBig(false); }
-        });
     });
 
     var bar = document.getElementById('bar');
