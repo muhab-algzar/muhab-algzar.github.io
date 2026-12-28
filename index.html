@@ -8,10 +8,12 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="مهاب الجزار — مونتاج فيديو">
 <meta property="og:description" content="اختيارين من شغلي، كل واحد فيهم الفيديو الخام جنب النسخة المونتاجة.">
-<meta property="og:image" content="poster_before_after_v8.jpg">
+<meta property="og:image" content="https://muhab-algzar.github.io/poster_before_after_v8.jpg">
+<meta property="og:url" content="https://muhab-algzar.github.io/">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060709'/%3E%3Cpath d='M25 19l20 13-20 13z' fill='%237fb3a4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <div class="fx-grid" aria-hidden="true"></div>
@@ -66,7 +68,7 @@
             </div>
             <div class="frame">
                 <video class="video" src="before_after_clip2_v2.mp4" poster="poster_before_after_clip2_v2.jpg"
-                       controls playsinline preload="none"
+                       controls playsinline webkit-playsinline preload="none"
                        aria-label="فيديو 01: قيمة المهارة، الفيديو الخام جنب النسخة المونتاجة"></video>
                 <div class="scrim" aria-hidden="true"></div>
                 <div class="overlay">
@@ -94,7 +96,7 @@
             </div>
             <div class="frame">
                 <video class="video" src="before_after_v8.mp4" poster="poster_before_after_v8.jpg"
-                       controls playsinline preload="none"
+                       controls playsinline webkit-playsinline preload="none"
                        aria-label="فيديو 02: هوليوود والذكاء الاصطناعي، الفيديو الخام جنب النسخة المونتاجة"></video>
                 <div class="scrim" aria-hidden="true"></div>
                 <div class="overlay">
@@ -227,6 +229,7 @@
 
         if (play && video) {
             play.addEventListener('click', function () {
+                if (!video.paused) { video.pause(); return; }
                 var p = video.play();
                 if (p && p.catch) { p.catch(function () {}); }
             });

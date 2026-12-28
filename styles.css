@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=20') format('woff2');
+    src: url('amiri-arabic.woff2?v=22') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=20') format('woff2');
+    src: url('amiri-latin.woff2?v=22') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -36,7 +36,7 @@
     --bg: #060709;
     --ink: #f6f3ee;
     --ink-2: #a8a29a;
-    --ink-3: #736d66;
+    --ink-3: #8d867d;
     --line: #1e2024;
     --line-2: #2b2e34;
     --teal: #7fb3a4;
@@ -56,7 +56,7 @@ body {
     background: var(--bg);
     color: var(--ink);
     font-family: 'Cairo', 'SF Arabic', 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
-    font-weight: 300;
+    font-weight: 500;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -137,7 +137,7 @@ main {
     gap: 10px;
     margin: 0 0 20px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
     color: var(--teal);
 }
@@ -169,9 +169,10 @@ main {
 .intro {
     margin: 22px 0 0;
     max-width: 40em;
-    font-size: 15.5px;
-    line-height: 1.95;
-    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.9;
+    color: #c9c3ba;
+    font-weight: 600;
 }
 
 .chips {
@@ -189,7 +190,8 @@ main {
     border-radius: 999px;
     font-size: 12px;
     line-height: 1.5;
-    color: #d9d4cd;
+    color: #e6e2dc;
+    font-weight: 600;
     transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -217,7 +219,7 @@ main {
     color: var(--ink);
     text-decoration: none;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -243,7 +245,8 @@ main {
     text-align: right;
     font-size: 13px;
     letter-spacing: 0.02em;
-    color: var(--ink-3);
+    font-weight: 500;
+    color: var(--ink-2);
 }
 
 .btn .ico { width: 17px; height: 17px; flex: none; color: var(--teal); }
@@ -265,10 +268,10 @@ main {
     padding: 0 16px;
     border: 1px solid var(--line-2);
     border-radius: 999px;
-    color: #d9d4cd;
+    color: #e6e2dc;
     text-decoration: none;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     transition: transform 0.22s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -314,13 +317,15 @@ main {
     padding: 3px 9px;
     border: 1px solid rgba(255, 255, 255, 0.075);
     border-radius: 6px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     line-height: 1.7;
     letter-spacing: 0.03em;
-    color: #857f78;
+    color: #9a938a;
+    font-weight: 600;
 }
 
 .ask {
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -356,9 +361,9 @@ main {
 
 .section-label {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.16em;
-    color: var(--ink-3);
+    color: var(--ink-2);
     white-space: nowrap;
 }
 
@@ -405,7 +410,9 @@ main {
 
 .frame,
 .frame .video {
-    touch-action: pan-y pinch-zoom;
+    /* iOS: a transform on the <video>, or a non-auto touch-action, misplaces the native
+       control hit areas so a tap on pause lands nowhere. Both stay neutral. */
+    touch-action: auto;
 }
 
 .frame .video {
@@ -414,8 +421,7 @@ main {
     aspect-ratio: 9 / 16;
     object-fit: cover;
     background: #000;
-    transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px), 0) scale(1.035);
-    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+    transform: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -443,7 +449,7 @@ main {
     display: grid;
     place-items: center;
     pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1), visibility 0s;
 }
 
 .play {
@@ -458,7 +464,7 @@ main {
     color: #f6f3ee;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
 }
@@ -490,7 +496,17 @@ main {
     border-block: 5px solid transparent;
 }
 
-.frame.playing .overlay { opacity: 0; transform: scale(0.94); pointer-events: none; }
+.frame.playing .overlay {
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+}
+
+/* .play sets pointer-events:auto, which overrides the parent's none, so it has to be
+   switched off explicitly or it swallows the centre tap while the video is playing */
+.frame.playing .play { pointer-events: none; }
 .frame.playing .scrim { opacity: 0; }
 
 .copy { padding: 2px 4px 6px; }
@@ -516,9 +532,9 @@ main {
     border: 1px solid var(--line-2);
     border-radius: 999px;
     font-size: 10.5px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.12em;
-    color: #cfc9c1;
+    color: #ded8d0;
 }
 
 h2 {
@@ -534,10 +550,12 @@ h2 {
     margin: 8px 0 0;
     font-size: 12px;
     letter-spacing: 0.04em;
-    color: var(--ink-3);
+    color: var(--ink-2);
+    font-weight: 600;
 }
 
 .ticks {
+    position: relative;
     cursor: pointer;
     touch-action: pan-y pinch-zoom;
     display: flex;
@@ -546,6 +564,12 @@ h2 {
     height: 20px;
     margin: 16px 0 18px;
     direction: ltr;
+}
+
+.ticks::before {
+    content: '';
+    position: absolute;
+    inset: -12px 0;
 }
 
 .ticks i {
@@ -581,9 +605,10 @@ h2 {
 
 .note {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.95;
-    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.9;
+    color: #c9c3ba;
+    font-weight: 600;
 }
 
 /* ---------- footer ---------- */
@@ -602,7 +627,8 @@ h2 {
     margin: 40px 0 0;
     font-size: 11.5px;
     letter-spacing: 0.12em;
-    color: var(--ink-3);
+    color: var(--ink-2);
+    font-weight: 600;
 }
 
 /* ---------- dock ---------- */
@@ -642,7 +668,7 @@ h2 {
     color: var(--ink);
     text-decoration: none;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     transition: transform 0.22s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
@@ -730,18 +756,20 @@ h2 {
 
 .section-sub {
     margin: -6px 0 18px;
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.7;
-    color: var(--ink-3);
+    color: var(--ink-2);
+    font-weight: 600;
 }
 
 .goal {
     margin: 14px 0 0;
     padding-inline-start: 12px;
     border-inline-start: 2px solid rgba(127, 179, 164, 0.55);
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.75;
-    color: var(--ink-2);
+    color: #c9c3ba;
+    font-weight: 600;
 }
 
 .steps {
@@ -755,7 +783,7 @@ h2 {
 .steps h2 {
     margin: 0 0 16px;
     font-size: clamp(18px, 2.4vw, 22px);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
 }
 
@@ -771,9 +799,10 @@ h2 {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.7;
-    color: var(--ink-2);
+    color: #c9c3ba;
+    font-weight: 600;
 }
 
 .steps li b {
