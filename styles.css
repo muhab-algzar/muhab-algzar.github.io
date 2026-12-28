@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=8') format('woff2');
+    src: url('amiri-arabic.woff2?v=9') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=8') format('woff2');
+    src: url('amiri-latin.woff2?v=9') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -372,8 +372,9 @@ main {
     border-radius: 16px;
     background: #000;
     box-shadow: 0 26px 60px -34px rgba(0, 0, 0, 0.95);
-    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0.45s ease,
-        width 0.45s cubic-bezier(0.2, 0.7, 0.3, 1), margin 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+    transform: scale(var(--grow, 1));
+    will-change: transform;
+    transition: transform 0.62s cubic-bezier(0.32, 0.72, 0.28, 1), box-shadow 0.45s ease;
 }
 
 .frame .video {
@@ -388,7 +389,7 @@ main {
 
 @media (hover: hover) and (pointer: fine) {
     .frame:hover {
-        transform: perspective(1000px) rotateX(calc(var(--py, 0) * -3deg)) rotateY(calc(var(--px, 0) * 3deg));
+        transform: perspective(1000px) rotateX(calc(var(--py, 0) * -3deg)) rotateY(calc(var(--px, 0) * 3deg)) scale(var(--grow, 1));
         box-shadow: 0 36px 72px -36px rgba(0, 0, 0, 1);
     }
 }
@@ -687,22 +688,38 @@ h2 {
     z-index: 4;
     border-color: rgba(127, 179, 164, 0.5);
     box-shadow: 0 44px 96px -42px rgba(0, 0, 0, 1);
-    transform: scale(1.18);
+    transform: scale(var(--grow, 1.18));
 }
 
-.frame.is-big:hover { transform: scale(1.18); }
+.frame.is-big:hover { transform: scale(var(--grow, 1.18)); }
+
+/* balloon: squash on press, inflate past the final size, settle back */
+@keyframes balloon-in {
+    0%   { transform: scale(1); }
+    14%  { transform: scale(0.955); }
+    58%  { transform: scale(calc(var(--grow, 1.18) * 1.055)); }
+    80%  { transform: scale(calc(var(--grow, 1.18) * 0.99)); }
+    100% { transform: scale(var(--grow, 1.18)); }
+}
+
+@keyframes balloon-out {
+    0%   { transform: scale(var(--grow, 1.18)); }
+    22%  { transform: scale(calc(var(--grow, 1.18) * 1.03)); }
+    86%  { transform: scale(0.985); }
+    100% { transform: scale(1); }
+}
+
+.frame.balloon-in {
+    animation: balloon-in 720ms cubic-bezier(0.3, 0.7, 0.25, 1) both;
+}
+
+.frame.balloon-out {
+    animation: balloon-out 600ms cubic-bezier(0.3, 0.7, 0.25, 1) both;
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 899px) {
     .frame { order: -1; }
-
-    .frame.is-big,
-    .frame.is-big:hover {
-        transform: none;
-        width: calc(100vw - 2px);
-        margin-inline: calc(50% - 50vw + 1px);
-        border-radius: 12px;
-    }
 }
 
 
@@ -752,5 +769,8 @@ h2 {
     }
 
     .frame:not(.is-big):hover { transform: none !important; }
+
+    .frame.balloon-in,
+    .frame.balloon-out { animation: none !important; }
     .frame .video { transform: none !important; }
 }

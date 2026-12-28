@@ -11,7 +11,7 @@
 <meta property="og:image" content="poster_before_after_v8.jpg">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
@@ -215,10 +215,44 @@
         var zoom = frame.querySelector('.zoom');
         var shrink = frame.querySelector('.shrink');
 
-        function setBig(on) {
-            frame.classList.toggle('is-big', on);
-            if (zoom) { zoom.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+        function growFactor() {
+            var w = frame.offsetWidth || 1;
+            if (window.innerWidth <= 899) {
+                return Math.min((window.innerWidth - 8) / w, 1.2);
+            }
+            return 1.18;
         }
+
+        function setBig(on) {
+            if (on === frame.classList.contains('is-big')) { return; }
+
+            if (zoom) { zoom.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+
+            if (reduce) {
+                frame.style.setProperty('--grow', on ? growFactor().toFixed(4) : '1');
+                frame.classList.toggle('is-big', on);
+                return;
+            }
+
+            frame.classList.remove('balloon-in', 'balloon-out');
+            void frame.offsetWidth;
+
+            if (on) {
+                frame.style.setProperty('--grow', growFactor().toFixed(4));
+                frame.classList.add('is-big', 'balloon-in');
+            } else {
+                frame.classList.add('balloon-out');
+                frame.classList.remove('is-big');
+            }
+        }
+
+        frame.addEventListener('animationend', function (ev) {
+            if (ev.target !== frame) { return; }
+            if (!frame.classList.contains('is-big')) {
+                frame.style.setProperty('--grow', '1');
+            }
+            frame.classList.remove('balloon-in', 'balloon-out');
+        });
 
         if (zoom) {
             zoom.addEventListener('click', function () {
