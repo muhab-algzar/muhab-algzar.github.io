@@ -11,7 +11,7 @@
 <meta property="og:image" content="poster_before_after_v8.jpg">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
@@ -214,54 +214,82 @@
         var overlay = frame.querySelector('.overlay');
         var zoom = frame.querySelector('.zoom');
         var shrink = frame.querySelector('.shrink');
+        var piece = frame.closest('.piece');
+        var big = false;
+        var anim = null;
 
-        function growFactor() {
-            var w = frame.offsetWidth || 1;
-            var h = frame.offsetHeight || 1;
-            if (window.innerWidth > 899) {
-                return 1.18;
+        function targetWidth(baseW) {
+            if (window.innerWidth > 899) { return Math.round(baseW * 1.18); }
+            return Math.round(Math.min(window.innerWidth - 8, baseW * 1.2));
+        }
+
+        function sizeFrames(from, to, growing) {
+            var squash = growing ? Math.round(from * 0.955) : Math.round(from * 1.03);
+            var over = growing ? Math.round(to * 1.055) : Math.round(to * 0.985);
+            if (growing) {
+                return [
+                    { width: from + 'px', offset: 0 },
+                    { width: squash + 'px', offset: 0.14 },
+                    { width: over + 'px', offset: 0.58 },
+                    { width: Math.round(to * 0.995) + 'px', offset: 0.8 },
+                    { width: to + 'px', offset: 1 }
+                ];
             }
-            var piece = frame.closest('.piece');
-            var gap = piece ? (parseFloat(getComputedStyle(piece).rowGap) || 20) : 20;
-            var byWidth = (window.innerWidth - 8) / w;
-            var byGap = 1 + (2 * gap) / h;
-            return Math.min(byWidth, byGap, 1.2);
+            return [
+                { width: from + 'px', offset: 0 },
+                { width: squash + 'px', offset: 0.22 },
+                { width: over + 'px', offset: 0.86 },
+                { width: to + 'px', offset: 1 }
+            ];
         }
 
         function setBig(on) {
-            if (on === frame.classList.contains('is-big')) { return; }
-
+            if (on === big) { return; }
+            big = on;
             if (zoom) { zoom.setAttribute('aria-expanded', on ? 'true' : 'false'); }
 
+            var from = Math.round(frame.getBoundingClientRect().width);
+            var to;
+
+            if (on) {
+                frame.setAttribute('data-base-w', String(from));
+                to = targetWidth(from);
+                if (piece) { piece.classList.add('is-big'); }
+                frame.classList.add('is-big');
+                frame.style.width = to + 'px';
+            } else {
+                to = Math.round(parseFloat(frame.getAttribute('data-base-w')) || from / 1.18);
+                frame.classList.remove('is-big');
+            }
+
+            if (anim) { anim.cancel(); anim = null; }
+
             if (reduce) {
-                frame.style.setProperty('--grow', on ? growFactor().toFixed(4) : '1');
-                frame.classList.toggle('is-big', on);
+                if (!on) {
+                    frame.style.removeProperty('width');
+                    if (piece) { piece.classList.remove('is-big'); }
+                }
                 return;
             }
 
-            frame.classList.remove('balloon-in', 'balloon-out');
-            void frame.offsetWidth;
+            anim = frame.animate(sizeFrames(from, to, on), {
+                duration: on ? 720 : 600,
+                easing: 'cubic-bezier(0.3, 0.7, 0.25, 1)',
+                fill: 'both'
+            });
 
-            if (on) {
-                frame.style.setProperty('--grow', growFactor().toFixed(4));
-                frame.classList.add('is-big', 'balloon-in');
-            } else {
-                frame.classList.add('balloon-out');
-                frame.classList.remove('is-big');
-            }
+            anim.onfinish = function () {
+                if (anim) { anim.cancel(); anim = null; }
+                if (!big) {
+                    frame.style.removeProperty('width');
+                    if (piece) { piece.classList.remove('is-big'); }
+                }
+            };
         }
-
-        frame.addEventListener('animationend', function (ev) {
-            if (ev.target !== frame) { return; }
-            if (!frame.classList.contains('is-big')) {
-                frame.style.setProperty('--grow', '1');
-            }
-            frame.classList.remove('balloon-in', 'balloon-out');
-        });
 
         if (zoom) {
             zoom.addEventListener('click', function () {
-                setBig(!frame.classList.contains('is-big'));
+                setBig(!big);
             });
         }
 
