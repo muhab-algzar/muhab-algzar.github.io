@@ -1,0 +1,328 @@
+@font-face {
+    font-family: 'Cairo';
+    src: url('cairo-arabic.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+    font-family: 'Cairo';
+    src: url('cairo-latin.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Amiri';
+    src: url('amiri-arabic.woff2?v=3') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+    font-family: 'Amiri';
+    src: url('amiri-latin.woff2?v=3') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --ink: #f7f4ef;
+    --ink-2: #a9a39b;
+    --line: #232327;
+    --teal: #73a89a;
+    --bg: #0a0a0b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cairo', 'SF Arabic', 'Geeza Pro', 'Noto Naskh Arabic', Tahoma, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+}
+
+/* hero */
+
+.hero {
+    position: relative;
+    padding: 48px 0 28px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    inset-inline-end: -40px;
+    width: 320px;
+    height: 240px;
+    background: radial-gradient(closest-side, rgba(115, 168, 154, 0.16), rgba(115, 168, 154, 0));
+    pointer-events: none;
+}
+
+.kicker {
+    position: relative;
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--teal);
+}
+
+.name {
+    position: relative;
+    margin: 0;
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: clamp(56px, 19vw, 120px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: 0;
+    color: #fbf9f5;
+}
+
+.intro {
+    position: relative;
+    margin: 18px 0 0;
+    max-width: 34em;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-2);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    padding: 6px 12px;
+    border: 1px solid #2b2b30;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #d9d4cd;
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid #2f2f35;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact a.cta {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #07110e;
+}
+
+.contact a:hover,
+.contact a:focus-visible {
+    border-color: #4b4b52;
+}
+
+.contact a.cta:hover,
+.contact a.cta:focus-visible {
+    background: #86b8aa;
+    border-color: #86b8aa;
+}
+
+.contact bdi {
+    font-weight: 600;
+}
+
+a:focus-visible,
+video:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* work */
+
+.piece {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'frame' 'note';
+    gap: 16px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+}
+
+.piece:first-child {
+    border-top: 0;
+    padding-top: 8px;
+}
+
+.copy {
+    grid-area: copy;
+}
+
+.frame {
+    grid-area: frame;
+    border: 1px solid #26262b;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #000;
+}
+
+.num {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--teal);
+}
+
+.badge {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 4px 10px;
+    border: 1px solid #2f2f35;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #cfc9c1;
+    direction: ltr;
+}
+
+h2 {
+    margin: 10px 0 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fbf9f5;
+}
+
+.meta {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 300;
+    color: #8c867f;
+}
+
+.note {
+    grid-area: note;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-2);
+}
+
+/* foot */
+
+.foot {
+    padding: 36px 0 8px;
+    border-top: 1px solid var(--line);
+}
+
+.foot .note {
+    margin: 12px 0 0;
+}
+
+.foot .contact {
+    margin-top: 22px;
+}
+
+@media (min-width: 768px) {
+    main {
+        padding: 0 36px 80px;
+    }
+
+    .hero {
+        padding: 64px 0 32px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .piece {
+        grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+        grid-template-areas: 'frame copy' 'frame note';
+        grid-template-rows: auto 1fr;
+        column-gap: 48px;
+        row-gap: 14px;
+        align-items: start;
+        padding: 48px 0;
+    }
+
+    .piece.alt {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+        grid-template-areas: 'copy frame' 'note frame';
+    }
+
+    .copy {
+        padding-top: 4px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .note {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .piece {
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        column-gap: 64px;
+    }
+
+    .piece.alt {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    }
+
+    .name {
+        font-size: clamp(100px, 12vw, 132px);
+    }
+}
