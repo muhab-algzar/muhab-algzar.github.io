@@ -11,7 +11,7 @@
 <meta property="og:image" content="poster_before_after_v8.jpg">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
@@ -217,10 +217,15 @@
 
         function growFactor() {
             var w = frame.offsetWidth || 1;
-            if (window.innerWidth <= 899) {
-                return Math.min((window.innerWidth - 8) / w, 1.2);
+            var h = frame.offsetHeight || 1;
+            if (window.innerWidth > 899) {
+                return 1.18;
             }
-            return 1.18;
+            var piece = frame.closest('.piece');
+            var gap = piece ? (parseFloat(getComputedStyle(piece).rowGap) || 20) : 20;
+            var byWidth = (window.innerWidth - 8) / w;
+            var byGap = 1 + (2 * gap) / h;
+            return Math.min(byWidth, byGap, 1.2);
         }
 
         function setBig(on) {

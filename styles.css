@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=9') format('woff2');
+    src: url('amiri-arabic.woff2?v=10') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=9') format('woff2');
+    src: url('amiri-latin.woff2?v=10') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -720,6 +720,9 @@ h2 {
 /* ---------- responsive ---------- */
 @media (max-width: 899px) {
     .frame { order: -1; }
+
+    /* room under the clip so the balloon can inflate without covering the copy */
+    .piece { row-gap: 56px; }
 }
 
 
