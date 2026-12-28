@@ -11,7 +11,7 @@
 <meta property="og:image" content="poster_before_after_v8.jpg">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
@@ -147,23 +147,11 @@
 
     if (!reduce) { root.classList.add('js'); }
 
-    function popClip(el) {
-        if (reduce) { return; }
-        var f = el.querySelector ? el.querySelector('.frame') : null;
-        if (!f || !f.animate) { return; }
-        f.animate([
-            { transform: 'scale(0.84)', offset: 0 },
-            { transform: 'scale(1.045)', offset: 0.55 },
-            { transform: 'scale(0.99)', offset: 0.8 },
-            { transform: 'scale(1)', offset: 1 }
-        ], { duration: 780, delay: 90, easing: 'cubic-bezier(0.3, 0.7, 0.25, 1)' });
-    }
-
     var reveals = document.querySelectorAll('[data-reveal]');
     if (!reduce && 'IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
-                if (e.isIntersecting) { e.target.classList.add('in'); popClip(e.target); io.unobserve(e.target); }
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
             });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         reveals.forEach(function (el) { io.observe(el); });
