@@ -15,6 +15,23 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Amiri';
+    src: url('amiri-arabic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+    font-family: 'Amiri';
+    src: url('amiri-latin.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --ink: #f7f4ef;
     --ink-2: #a9a39b;
@@ -76,10 +93,11 @@ main {
 .name {
     position: relative;
     margin: 0;
-    font-size: clamp(46px, 13vw, 96px);
-    font-weight: 900;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: clamp(56px, 19vw, 120px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: 0;
     color: #fbf9f5;
 }
 
@@ -305,6 +323,6 @@ h2 {
     }
 
     .name {
-        font-size: clamp(72px, 8vw, 96px);
+        font-size: clamp(100px, 12vw, 132px);
     }
 }
