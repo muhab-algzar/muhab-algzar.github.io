@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=11') format('woff2');
+    src: url('amiri-arabic.woff2?v=12') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=11') format('woff2');
+    src: url('amiri-latin.woff2?v=12') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -683,6 +683,10 @@ h2 {
 .frame .shrink svg { width: 14px; height: 14px; }
 
 .frame.is-big .shrink { opacity: 1; visibility: visible; }
+
+.frame.is-big .video {
+    transform: none;
+}
 
 .frame.is-big {
     border-color: rgba(127, 179, 164, 0.55);
