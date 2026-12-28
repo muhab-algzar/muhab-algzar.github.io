@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=6') format('woff2');
+    src: url('amiri-arabic.woff2?v=7') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=6') format('woff2');
+    src: url('amiri-latin.woff2?v=7') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -254,6 +254,136 @@ main {
 
 .links svg { width: 17px; height: 17px; flex: none; }
 
+
+
+/* ---------- poster frame ---------- */
+
+.frame {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: initial;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.frame:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #000;
+}
+
+/* ---------- viewer ---------- */
+
+body.viewer-open { overflow: hidden; }
+
+.viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    background: #040506;
+    padding: calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
+}
+
+.viewer.open { display: flex; }
+
+.viewer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 8px;
+}
+
+.viewer-title {
+    margin: 0;
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: 17px;
+    color: var(--ink-2);
+}
+
+.viewer-x {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.viewer-x:hover { background: rgba(255, 255, 255, 0.09); border-color: #3a3e45; }
+
+.viewer-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.viewer-video {
+    display: none;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    background: #000;
+    border-radius: 10px;
+}
+
+.viewer-video.is-on { display: block; }
+
+.viewer-foot {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 4px;
+}
+
+.toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tbtn {
+    border: 0;
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.22s ease, color 0.22s ease;
+}
+
+.tbtn.is-on {
+    background: var(--teal);
+    color: #05100c;
+}
 
 /* ---------- copy button, specs, ask ---------- */
 
