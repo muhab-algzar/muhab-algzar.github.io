@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=5') format('woff2');
+    src: url('amiri-arabic.woff2?v=6') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=5') format('woff2');
+    src: url('amiri-latin.woff2?v=6') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -254,6 +254,71 @@ main {
 
 .links svg { width: 17px; height: 17px; flex: none; }
 
+
+/* ---------- copy button, specs, ask ---------- */
+
+.btn-copy {
+    background: transparent;
+    color: var(--ink-2);
+}
+
+.btn-copy .ico { color: var(--ink-2); }
+
+.btn-copy:hover { color: var(--ink); border-color: #3a3e45; }
+.btn-copy:hover .ico { color: var(--ink); }
+
+.btn-copy.copied {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #05100c;
+}
+
+.btn-copy.copied .ico { color: #05100c; }
+
+.specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.specs li {
+    padding: 3px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 6px;
+    font-size: 10.5px;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    color: #857f78;
+}
+
+.ask {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 9px 14px;
+    border: 1px solid rgba(127, 179, 164, 0.32);
+    border-radius: 999px;
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.ask:hover {
+    background: rgba(127, 179, 164, 0.1);
+    border-color: rgba(127, 179, 164, 0.6);
+    transform: translateY(-1px);
+}
+
+.ask:active { transform: scale(0.99); }
+
+.ask svg { width: 15px; height: 15px; flex: none; }
+
 /* ---------- section head ---------- */
 
 .section-head {
@@ -391,7 +456,7 @@ main {
     border-block: 5px solid transparent;
 }
 
-.frame.playing .overlay { opacity: 0; transform: scale(0.94); }
+.frame.playing .overlay { opacity: 0; transform: scale(0.94); pointer-events: none; }
 .frame.playing .scrim { opacity: 0; }
 
 .copy { padding: 2px 4px 6px; }
@@ -439,6 +504,8 @@ h2 {
 }
 
 .ticks {
+    cursor: pointer;
+    touch-action: pan-y;
     display: flex;
     align-items: flex-end;
     gap: 3px;
@@ -472,6 +539,11 @@ h2 {
 .ticks i:nth-child(14) { height: 56%; }
 .ticks i:nth-child(15) { height: 32%; }
 .ticks i:nth-child(16) { height: 74%; }
+
+.ticks i.on {
+    background: var(--teal);
+    box-shadow: 0 0 6px rgba(127, 179, 164, 0.35);
+}
 
 .note {
     margin: 0;
