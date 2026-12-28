@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-arabic.woff2?v=18') format('woff2');
+    src: url('amiri-arabic.woff2?v=19') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
     font-family: 'Amiri';
-    src: url('amiri-latin.woff2?v=18') format('woff2');
+    src: url('amiri-latin.woff2?v=19') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -698,4 +698,68 @@ h2 {
 
     .frame:hover { transform: none !important; }
     .frame .video { transform: none !important; }
+}
+
+/* ---------- section sub, goal line, how we start ---------- */
+
+.section-sub {
+    margin: -6px 0 18px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-3);
+}
+
+.goal {
+    margin: 14px 0 0;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid rgba(127, 179, 164, 0.55);
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-2);
+}
+
+.steps {
+    margin: clamp(34px, 5vw, 56px) 0 clamp(10px, 2vw, 18px);
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006));
+}
+
+.steps h2 {
+    margin: 0 0 16px;
+    font-size: clamp(18px, 2.4vw, 22px);
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.steps ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.steps li b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    border: 1px solid rgba(127, 179, 164, 0.45);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
 }
