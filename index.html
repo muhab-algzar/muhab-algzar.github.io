@@ -229,8 +229,8 @@
             }
         }
 
-        // The tap is owned by the video area, bound on the frame in the capture phase so it
-        // is seen before the native control layer handles it. On iOS a tap on a playing video
+        // The tap is owned by the video area: bound on the frame that wraps it, in the capture
+        // phase, so a tap anywhere over the video is seen before anything else handles it. On iOS a tap on a playing video
         // is taken by the native controls, so no click ever reaches the page: touchend does
         // reach it, and preventDefault there stops the native controls swallowing the tap.
         // Drags (scrubbing) and multi-touch (pinch) are left to the native controls.
@@ -257,7 +257,7 @@
             ev.preventDefault();
             lastTouch = Date.now();
             toggle();
-        }, { passive: false });
+        }, { passive: false, capture: true });
 
         // Fallback only where a tap may arrive as a click with no touch events (coarse
         // pointers). A desktop mouse keeps the native control bar exactly as before.
